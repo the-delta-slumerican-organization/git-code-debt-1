@@ -3,15 +3,15 @@ name: main
 on:
   push:
     branches: [main, test-me-*]
-    tags:
+    tags: '*'
   pull_request:
 
 jobs:
   main-latest-git:
-    uses: asottile/workflows/.github/workflows/tox.yml@v1.2.0
+    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1
     with:
-      env: '["py37"]'
+      env: '["py310"]'
   main:
-    uses: asottile/workflows/.github/workflows/tox.yml@v1.2.0
+    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1
     with:
-      env: '["py38", "py39", "py310"]'
+      env: '["py310", "py311", "3.12"]'

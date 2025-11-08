@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import collections
-from typing import Generator
+from collections.abc import Generator
 
 from identify import identify
 
@@ -31,7 +31,7 @@ class CurseWordsParser(DiffParserBase):
             self,
             _: Commit,
             file_diff_stats: tuple[FileDiffStat, ...],
-    ) -> Generator[Metric, None, None]:
+    ) -> Generator[Metric]:
         total_curses = 0
         curses_by_file_type: dict[str, int] = collections.defaultdict(int)
 
